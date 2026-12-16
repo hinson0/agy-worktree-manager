@@ -117,6 +117,14 @@ body {
   color: var(--text);
 }
 
+.help-diagram {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+}
+
 .help-grid {
   display: flex;
   flex-direction: column;

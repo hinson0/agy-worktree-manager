@@ -1,0 +1,117 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 430" width="860" height="430" role="img" aria-label="Worktree 清理前与清理后对比图">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#111216"/>
+      <stop offset="100%" stop-color="#171920"/>
+    </linearGradient>
+    <style>
+      .sans { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif; }
+      .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+    </style>
+  </defs>
+
+  <!-- Outer frame -->
+  <rect x="0" y="0" width="860" height="430" rx="16" fill="url(#bgGrad)" stroke="#2b2d36" stroke-width="1.5"/>
+
+  <!-- Left Title: BEFORE -->
+  <rect x="28" y="20" width="96" height="24" rx="12" fill="#3a1c20" stroke="#7f2c35" stroke-width="1"/>
+  <text x="76" y="36" text-anchor="middle" class="sans" font-size="12" font-weight="600" fill="#fca5a5">清理前 Before</text>
+  <text x="134" y="36" class="sans" font-size="12" fill="#a1a1aa">原生归档 / 删对话后，菜单与分支依然残留</text>
+
+  <!-- Left Dropdown Card -->
+  <rect x="28" y="56" width="356" height="346" rx="12" fill="#18191f" stroke="#2f323d" stroke-width="1.2"/>
+
+  <!-- Left Folder Header -->
+  <text x="48" y="84" class="sans" font-size="12" font-weight="600" fill="#9ca3af">📁  my-project</text>
+
+  <!-- Left Branch List -->
+  <text x="52" y="110" class="mono" font-size="12.5" fill="#f4f4f5">⎇  main</text>
+  <text x="358" y="110" text-anchor="end" class="sans" font-size="12" fill="#a1a1aa">✓</text>
+
+  <text x="52" y="134" class="mono" font-size="12.5" fill="#d4d4d8">⎇  dev</text>
+
+  <rect x="42" y="144" width="328" height="24" rx="6" fill="#2e181c"/>
+  <text x="52" y="160" class="mono" font-size="12.5" fill="#fca5a5">⎇  feat_payment_ui</text>
+  <text x="360" y="160" text-anchor="end" class="sans" font-size="10.5" fill="#f87171">已归档仍留分支</text>
+
+  <rect x="42" y="172" width="328" height="24" rx="6" fill="#2e181c"/>
+  <text x="52" y="188" class="mono" font-size="12.5" fill="#fca5a5">⎇  test_draft_01</text>
+  <text x="360" y="188" text-anchor="end" class="sans" font-size="10.5" fill="#f87171">删对话仍留目录</text>
+
+  <!-- Left Divider 1 -->
+  <line x1="42" y1="208" x2="370" y2="208" stroke="#2a2d37" stroke-width="1"/>
+
+  <!-- Left Work in New Worktree -->
+  <text x="52" y="230" class="sans" font-size="12.5" font-weight="600" fill="#e4e4e7">⑂  Work in a New Worktree</text>
+  <text x="71" y="246" class="sans" font-size="10.5" fill="#9ca3af">Keeps your checkout untouched</text>
+
+  <!-- Left Divider 2 -->
+  <line x1="42" y1="258" x2="370" y2="258" stroke="#2a2d37" stroke-width="1"/>
+
+  <!-- Left History Worktree -->
+  <text x="48" y="278" class="sans" font-size="11.5" font-weight="600" fill="#9ca3af">历史 Worktree</text>
+
+  <text x="52" y="302" class="mono" font-size="12.5" fill="#e4e4e7">⑂  feat_current_task</text>
+
+  <rect x="42" y="311" width="328" height="24" rx="6" fill="#2e181c"/>
+  <text x="52" y="327" class="mono" font-size="12.5" fill="#fca5a5">⑂  test_draft_01</text>
+  <text x="360" y="327" text-anchor="end" class="sans" font-size="10.5" fill="#f87171">钉子户（0会话）</text>
+
+  <rect x="42" y="339" width="328" height="24" rx="6" fill="#2e181c"/>
+  <text x="52" y="355" class="mono" font-size="12.5" fill="#fca5a5">⑂  fix_login_retry</text>
+  <text x="360" y="355" text-anchor="end" class="sans" font-size="10.5" fill="#f87171">漏归档子会话</text>
+
+  <rect x="42" y="367" width="328" height="24" rx="6" fill="#2e181c"/>
+  <text x="52" y="383" class="mono" font-size="12.5" fill="#fca5a5">⑂  old_refactor_v1</text>
+  <text x="360" y="383" text-anchor="end" class="sans" font-size="10.5" fill="#f87171">目录已删幽灵</text>
+
+  <!-- Center Arrow -->
+  <g transform="translate(396, 188)">
+    <rect x="0" y="0" width="68" height="58" rx="12" fill="#17253a" stroke="#3b82f6" stroke-width="1.2"/>
+    <text x="34" y="25" text-anchor="middle" class="sans" font-size="18" font-weight="700" fill="#60a5fa">→</text>
+    <text x="34" y="45" text-anchor="middle" class="sans" font-size="10.5" font-weight="600" fill="#bfdbfe">一键清理</text>
+  </g>
+
+  <!-- Right Title: AFTER -->
+  <rect x="476" y="20" width="94" height="24" rx="12" fill="#143325" stroke="#266b49" stroke-width="1"/>
+  <text x="523" y="36" text-anchor="middle" class="sans" font-size="12" font-weight="600" fill="#86efac">清理后 After</text>
+  <text x="580" y="36" class="sans" font-size="12" fill="#a1a1aa">分支与历史 Worktree 列表彻底清空</text>
+
+  <!-- Right Dropdown Card -->
+  <rect x="476" y="56" width="356" height="226" rx="12" fill="#18191f" stroke="#25543c" stroke-width="1.4"/>
+
+  <!-- Right Folder Header -->
+  <text x="496" y="84" class="sans" font-size="12" font-weight="600" fill="#9ca3af">📁  my-project</text>
+
+  <!-- Right Branch List -->
+  <text x="500" y="110" class="mono" font-size="12.5" fill="#f4f4f5">⎇  main</text>
+  <text x="808" y="110" text-anchor="end" class="sans" font-size="12" fill="#a1a1aa">✓</text>
+
+  <text x="500" y="134" class="mono" font-size="12.5" fill="#d4d4d8">⎇  dev</text>
+
+  <text x="500" y="158" class="mono" font-size="12.5" fill="#d4d4d8">⎇  feat_current_task</text>
+
+  <!-- Right Divider 1 -->
+  <line x1="490" y1="174" x2="818" y2="174" stroke="#2a2d37" stroke-width="1"/>
+
+  <!-- Right Work in New Worktree -->
+  <text x="500" y="196" class="sans" font-size="12.5" font-weight="600" fill="#e4e4e7">⑂  Work in a New Worktree</text>
+  <text x="519" y="212" class="sans" font-size="10.5" fill="#9ca3af">Keeps your checkout untouched</text>
+
+  <!-- Right Divider 2 -->
+  <line x1="490" y1="224" x2="818" y2="224" stroke="#2a2d37" stroke-width="1"/>
+
+  <!-- Right History Worktree -->
+  <text x="496" y="244" class="sans" font-size="11.5" font-weight="600" fill="#9ca3af">历史 Worktree</text>
+
+  <rect x="490" y="252" width="328" height="24" rx="6" fill="#142e22"/>
+  <text x="500" y="268" class="mono" font-size="12.5" fill="#86efac">⑂  feat_current_task</text>
+  <text x="808" y="268" text-anchor="end" class="sans" font-size="10.5" fill="#4ade80">仅保留当前活跃</text>
+
+  <!-- Right Summary Box -->
+  <rect x="476" y="296" width="356" height="106" rx="12" fill="#14181e" stroke="#273244" stroke-width="1"/>
+  <text x="494" y="320" class="sans" font-size="12" font-weight="600" fill="#e4e4e7">清理后同步完成 3 件事：</text>
+  <text x="494" y="344" class="sans" font-size="11.5" fill="#86efac">✓  删除废弃磁盘目录与本地分支，释放数百 MB 空间</text>
+  <text x="494" y="366" class="sans" font-size="11.5" fill="#93c5fd">✓  选「归档并删目录」：聊天记录保留在已归档可回看</text>
+  <text x="494" y="388" class="sans" font-size="11.5" fill="#fca5a5">✓  选「永久删除」：连同主/子会话彻底抹掉，零痕迹</text>
+</svg>

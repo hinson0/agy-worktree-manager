@@ -46,8 +46,12 @@ const ARCHIVED_RE = /\barchived\s*:\s*true\b/;
 const TITLE_RE = /title\s*:\s*"((?:\\.|[^"\\])*)"/;
 
 const STATIC_ASSETS = {
-  '/styles.css': ['styles.css', 'text/css; charset=utf-8'],
-  '/app.js': ['app.js', 'application/javascript; charset=utf-8'],
+  '/styles.css': [join(__dirname, 'styles.css'), 'text/css; charset=utf-8'],
+  '/app.js': [join(__dirname, 'app.js'), 'application/javascript; charset=utf-8'],
+  '/before-after.svg': [
+    join(__dirname, '..', '..', 'assets', 'before-after.svg'),
+    'image/svg+xml; charset=utf-8',
+  ],
 };
 
 function isSafeSegment(seg) {
@@ -671,11 +675,11 @@ app.page(
     }),
 );
 
-for (const [route, [filename, contentType]] of Object.entries(STATIC_ASSETS)) {
+for (const [route, [filepath, contentType]] of Object.entries(STATIC_ASSETS)) {
   app.page(
     route,
     () =>
-      new Response(readFileSync(join(__dirname, filename), 'utf-8'), {
+      new Response(readFileSync(filepath, 'utf-8'), {
         contentType,
         headers: NO_CACHE_HEADERS,
       }),

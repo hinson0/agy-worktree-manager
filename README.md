@@ -2,6 +2,8 @@
 
 [中文说明](#中文说明) | [English](#english)
 
+![Worktree 清理前后对比](./assets/before-after.svg)
+
 ---
 
 ## 中文说明
