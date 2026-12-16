@@ -1,0 +1,124 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 525" width="920" height="525" role="img" aria-label="Antigravity New Conversation Worktree Cleanup Before and After">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0f1014"/>
+      <stop offset="100%" stop-color="#15171e"/>
+    </linearGradient>
+    <style>
+      .sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+      .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+    </style>
+  </defs>
+
+  <!-- Outer Canvas -->
+  <rect x="0" y="0" width="920" height="525" rx="16" fill="url(#bgGrad)" stroke="#2b2d36" stroke-width="1.5"/>
+
+  <!-- ================= LEFT: BEFORE ================= -->
+  <rect x="24" y="18" width="72" height="24" rx="12" fill="#3a1c20" stroke="#7f2c35" stroke-width="1"/>
+  <text x="60" y="34" text-anchor="middle" class="sans" font-size="12" font-weight="600" fill="#fca5a5">Before</text>
+  <text x="106" y="34" class="sans" font-size="11.5" fill="#d4d4d8">Leftover branches &amp; ghost entries linger after archive/delete</text>
+
+  <!-- Left Antigravity Chat Window Mock -->
+  <rect x="24" y="54" width="390" height="446" rx="14" fill="#121318" stroke="#2c2f3a" stroke-width="1.2"/>
+  <text x="219" y="78" text-anchor="middle" class="sans" font-size="12" fill="#71717a">New Conversation · Antigravity Chat</text>
+
+  <!-- Left Floating Popover Menu -->
+  <rect x="42" y="90" width="354" height="304" rx="12" fill="#1a1b22" stroke="#343744" stroke-width="1.2"/>
+
+  <text x="60" y="114" class="sans" font-size="11.5" font-weight="600" fill="#a1a1aa">📁  my-project</text>
+
+  <text x="62" y="138" class="mono" font-size="12" fill="#f4f4f5">⎇  main</text>
+  <text x="380" y="138" text-anchor="end" class="sans" font-size="12" fill="#a1a1aa">✓</text>
+
+  <text x="62" y="160" class="mono" font-size="12" fill="#d4d4d8">⎇  dev</text>
+
+  <rect x="52" y="169" width="334" height="22" rx="5" fill="#31181c"/>
+  <text x="62" y="184" class="mono" font-size="12" fill="#fca5a5">⎇  feat_payment_ui</text>
+  <text x="378" y="184" text-anchor="end" class="sans" font-size="10.5" fill="#f87171">Archived, branch left</text>
+
+  <rect x="52" y="195" width="334" height="22" rx="5" fill="#31181c"/>
+  <text x="62" y="210" class="mono" font-size="12" fill="#fca5a5">⎇  test_draft_01</text>
+  <text x="378" y="210" text-anchor="end" class="sans" font-size="10.5" fill="#f87171">Deleted, dir &amp; branch left</text>
+
+  <line x1="54" y1="227" x2="384" y2="227" stroke="#2c2f3a" stroke-width="1"/>
+  <text x="62" y="246" class="sans" font-size="12" font-weight="600" fill="#e4e4e7">⑂  Work in a New Worktree</text>
+  <text x="80" y="261" class="sans" font-size="10" fill="#9ca3af">Keeps your checkout untouched</text>
+  <line x1="54" y1="271" x2="384" y2="271" stroke="#2c2f3a" stroke-width="1"/>
+
+  <text x="60" y="289" class="sans" font-size="11" font-weight="600" fill="#a1a1aa">History Worktrees</text>
+  <text x="62" y="311" class="mono" font-size="12" fill="#e4e4e7">⑂  feat_current_task</text>
+
+  <rect x="52" y="319" width="334" height="22" rx="5" fill="#31181c"/>
+  <text x="62" y="334" class="mono" font-size="12" fill="#fca5a5">⑂  test_draft_01</text>
+  <text x="378" y="334" text-anchor="end" class="sans" font-size="10.5" fill="#f87171">Orphan (0 chats)</text>
+
+  <rect x="52" y="345" width="334" height="22" rx="5" fill="#31181c"/>
+  <text x="62" y="360" class="mono" font-size="12" fill="#fca5a5">⑂  fix_login_retry</text>
+  <text x="378" y="360" text-anchor="end" class="sans" font-size="10.5" fill="#f87171">Leaked subagent</text>
+
+  <rect x="52" y="371" width="334" height="19" rx="5" fill="#31181c"/>
+  <text x="62" y="384" class="mono" font-size="11.5" fill="#fca5a5">⑂  old_refactor_v1</text>
+  <text x="378" y="384" text-anchor="end" class="sans" font-size="10.5" fill="#f87171">Deleted dir ghost</text>
+
+  <!-- Left Chat Composer Box -->
+  <rect x="42" y="404" width="354" height="80" rx="12" fill="#1c1e26" stroke="#363947" stroke-width="1.2"/>
+  <text x="58" y="430" class="sans" font-size="12.5" fill="#71717a">What would you like to build? Ask anything...</text>
+  <!-- Trigger Pill Highlighted -->
+  <rect x="54" y="449" width="186" height="24" rx="6" fill="#2a1d24" stroke="#f87171" stroke-width="1.2"/>
+  <text x="64" y="465" class="mono" font-size="11" fill="#fca5a5">⑂ main · new worktree ⌄</text>
+  <circle cx="374" cy="461" r="12" fill="#2b2e3a"/>
+  <text x="374" y="465" text-anchor="middle" class="sans" font-size="12" fill="#d4d4d8">↑</text>
+
+  <!-- ================= CENTER ARROW ================= -->
+  <g transform="translate(426, 232)">
+    <rect x="0" y="0" width="68" height="62" rx="12" fill="#17253a" stroke="#3b82f6" stroke-width="1.3"/>
+    <text x="34" y="27" text-anchor="middle" class="sans" font-size="19" font-weight="700" fill="#60a5fa">→</text>
+    <text x="34" y="48" text-anchor="middle" class="sans" font-size="10.5" font-weight="600" fill="#bfdbfe">Clean Up</text>
+  </g>
+
+  <!-- ================= RIGHT: AFTER ================= -->
+  <rect x="506" y="18" width="64" height="24" rx="12" fill="#143325" stroke="#266b49" stroke-width="1"/>
+  <text x="538" y="34" text-anchor="middle" class="sans" font-size="12" font-weight="600" fill="#86efac">After</text>
+  <text x="580" y="34" class="sans" font-size="11.5" fill="#d4d4d8">Clean branch &amp; worktree picker, disk space freed</text>
+
+  <!-- Right Antigravity Chat Window Mock -->
+  <rect x="506" y="54" width="390" height="446" rx="14" fill="#121318" stroke="#234735" stroke-width="1.3"/>
+  <text x="701" y="78" text-anchor="middle" class="sans" font-size="12" fill="#71717a">New Conversation · Antigravity Chat</text>
+
+  <!-- Right Summary Callout -->
+  <rect x="524" y="90" width="354" height="82" rx="10" fill="#141a22" stroke="#263547" stroke-width="1"/>
+  <text x="540" y="112" class="sans" font-size="11.5" fill="#86efac">✓  Removed unused worktree dirs &amp; stale branches</text>
+  <text x="540" y="134" class="sans" font-size="11.5" fill="#93c5fd">✓  Keep History: chats stay readable in Archived</text>
+  <text x="540" y="156" class="sans" font-size="11.5" fill="#fca5a5">✓  Permanent Delete: wipes chats &amp; ghosts cleanly</text>
+
+  <!-- Right Floating Popover Menu -->
+  <rect x="524" y="186" width="354" height="208" rx="12" fill="#1a1b22" stroke="#25543c" stroke-width="1.4"/>
+
+  <text x="542" y="210" class="sans" font-size="11.5" font-weight="600" fill="#a1a1aa">📁  my-project</text>
+
+  <text x="544" y="234" class="mono" font-size="12" fill="#f4f4f5">⎇  main</text>
+  <text x="862" y="234" text-anchor="end" class="sans" font-size="12" fill="#a1a1aa">✓</text>
+
+  <text x="544" y="256" class="mono" font-size="12" fill="#d4d4d8">⎇  dev</text>
+  <text x="544" y="278" class="mono" font-size="12" fill="#d4d4d8">⎇  feat_current_task</text>
+
+  <line x1="536" y1="291" x2="866" y2="291" stroke="#2c2f3a" stroke-width="1"/>
+  <text x="544" y="310" class="sans" font-size="12" font-weight="600" fill="#e4e4e7">⑂  Work in a New Worktree</text>
+  <text x="562" y="325" class="sans" font-size="10" fill="#9ca3af">Keeps your checkout untouched</text>
+  <line x1="536" y1="335" x2="866" y2="335" stroke="#2c2f3a" stroke-width="1"/>
+
+  <text x="542" y="353" class="sans" font-size="11" font-weight="600" fill="#a1a1aa">History Worktrees</text>
+
+  <rect x="534" y="362" width="334" height="23" rx="5" fill="#142e22"/>
+  <text x="544" y="378" class="mono" font-size="12" fill="#86efac">⑂  feat_current_task</text>
+  <text x="860" y="378" text-anchor="end" class="sans" font-size="10.5" fill="#4ade80">Active only</text>
+
+  <!-- Right Chat Composer Box -->
+  <rect x="524" y="404" width="354" height="80" rx="12" fill="#1c1e26" stroke="#363947" stroke-width="1.2"/>
+  <text x="540" y="430" class="sans" font-size="12.5" fill="#71717a">What would you like to build? Ask anything...</text>
+  <!-- Trigger Pill Highlighted Green -->
+  <rect x="536" y="449" width="186" height="24" rx="6" fill="#152b21" stroke="#4ade80" stroke-width="1.2"/>
+  <text x="546" y="465" class="mono" font-size="11" fill="#86efac">⑂ main · new worktree ⌄</text>
+  <circle cx="856" cy="461" r="12" fill="#2b2e3a"/>
+  <text x="856" y="465" text-anchor="middle" class="sans" font-size="12" fill="#d4d4d8">↑</text>
+</svg>

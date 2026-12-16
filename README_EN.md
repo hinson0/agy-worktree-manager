@@ -4,7 +4,7 @@
 
 A native, zero-dependency **Antigravity UI Sidecar plugin** for visually inspecting and cleanly removing Git worktrees across all repositories — eliminating ghost "History Worktree" entries, orphaned worktree folders, leaked subagents, and stale local branches from Antigravity's new-conversation picker.
 
-![Before and After Worktree Cleanup](./assets/before-after.svg)
+![Before and After Worktree Cleanup](./assets/before-after-en.svg)
 
 ## Why do stale "History Worktree" entries keep piling up?
 
