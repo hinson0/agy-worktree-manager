@@ -88,9 +88,9 @@
         });
       case 'archived':
         return el('span', {
-          className: 'pill pill-archived',
-          text: '已归档',
-          title: '主对话已归档；在 Antigravity 原生归档后，磁盘目录与本地分支仍会保留（若有漏归档子会话还会残留幽灵历史），可在此彻底清理',
+          className: 'pill pill-warn',
+          text: '已归档 · 有残留',
+          title: '您已手动归档，但磁盘目录与本地分支仍保留，新建会话时仍会显示该分支 / 历史 Worktree',
         });
       case 'orphan':
         return el('span', {
@@ -297,6 +297,29 @@
     return el('div', { className: `confirm-box ${isPerm ? '' : 'is-archive'}` }, boxChildren);
   }
 
+  function statusHintText(item) {
+    if (item.category === 'archived') {
+      const subNote = item.subUnarchived > 0 ? `（含 ${item.subUnarchived} 条漏归档子会话）` : '';
+      return {
+        text: `您已手动归档，但新建会话仍会显示该分支与历史 Worktree${subNote}，可在此删目录留记录或永久删除。`,
+        danger: false,
+      };
+    }
+    if (item.category === 'orphan') {
+      return {
+        text: '您已删除对话，但磁盘目录、分支与项目配置未清，新建会话仍会显示该分支与历史 Worktree。',
+        danger: false,
+      };
+    }
+    if (item.category === 'ghost') {
+      return {
+        text: '磁盘目录已删，但仍残留项目配置或漏归档会话，导致新建会话继续显示历史 Worktree。',
+        danger: true,
+      };
+    }
+    return null;
+  }
+
   function renderCard(item) {
     const busy = state.busyKeys.has(item.key);
     const meta = [el('span', { className: 'pill pill-muted', text: item.repo })];
@@ -333,6 +356,7 @@
       meta.push(el('span', { className: 'pill pill-danger', text: '残留 Environment' }));
     }
 
+    const hint = statusHintText(item);
     const cardChildren = [
       el('div', { className: 'card-head' }, [
         el('div', { className: 'card-name-wrap' }, [
@@ -341,6 +365,12 @@
         ]),
         categoryBadge(item.category),
       ]),
+      hint
+        ? el('div', {
+            className: `card-hint ${hint.danger ? 'is-danger' : ''}`,
+            text: hint.text,
+          })
+        : null,
       el('div', { className: 'card-meta' }, meta),
     ];
 
@@ -352,6 +382,8 @@
       );
     } else {
       const canArchive = item.conversations.length > 0;
+      const archiveBtnLabel =
+        item.category === 'archived' && item.subUnarchived === 0 ? '删目录留记录' : '归档并删目录';
       const actions = [];
       if (canArchive) {
         actions.push(
@@ -359,7 +391,7 @@
             className: 'btn btn-sm',
             type: 'button',
             disabled: busy,
-            text: busy ? '处理中…' : '归档并删目录',
+            text: busy ? '处理中…' : archiveBtnLabel,
             onClick: () => {
               state.openConfirm =
                 state.openConfirm &&
