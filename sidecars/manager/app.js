@@ -224,7 +224,7 @@
     let forceDelete = false;
 
     const btnConfirm = el('button', {
-      className: `btn btn-sm ${isPerm ? 'btn-danger' : 'btn-primary'}`,
+      className: `btn btn-sm ${isPerm ? 'btn-danger' : 'btn-safe'}`,
       type: 'button',
       disabled: hasRisk || state.busyKeys.has(item.key),
       text: isPerm ? '确认永久删除' : '确认归档清理',
@@ -577,7 +577,7 @@
     const isPerm = modeInput && modeInput.value === 'permanent';
     elBatchConfirm.classList.toggle('is-archive', !isPerm);
     elBtnBatchConfirm.classList.toggle('btn-danger', Boolean(isPerm));
-    elBtnBatchConfirm.classList.toggle('btn-primary', !isPerm);
+    elBtnBatchConfirm.classList.toggle('btn-safe', !isPerm);
     elBtnBatchConfirm.textContent = isPerm ? '确认永久删除' : '确认批量清理';
   }
 

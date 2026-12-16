@@ -227,6 +227,22 @@ body {
   background: color-mix(in srgb, var(--accent) 28%, transparent);
 }
 
+.btn-safe {
+  background: color-mix(in srgb, var(--ok) 18%, transparent);
+  border-color: color-mix(in srgb, var(--ok) 52%, transparent);
+  color: #86efac;
+}
+
+@media (prefers-color-scheme: light) {
+  .btn-safe {
+    color: #15803d;
+  }
+}
+
+.btn-safe:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--ok) 28%, transparent);
+}
+
 .btn-danger {
   background: color-mix(in srgb, var(--danger) 16%, transparent);
   border-color: color-mix(in srgb, var(--danger) 48%, transparent);
@@ -403,8 +419,8 @@ body {
 }
 
 .confirm-box.is-archive {
-  border-color: color-mix(in srgb, var(--accent) 52%, var(--line));
-  background: color-mix(in srgb, var(--accent) 10%, var(--surface-strong));
+  border-color: color-mix(in srgb, var(--ok) 52%, var(--line));
+  background: color-mix(in srgb, var(--ok) 9%, var(--surface-strong));
 }
 
 .confirm-title {
