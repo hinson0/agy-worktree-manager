@@ -660,10 +660,26 @@ async function cleanupSingleWorktree({
 
 const app = new SidecarApp();
 
-app.page('/', () => readFileSync(join(__dirname, 'ui.html'), 'utf-8'));
+const NO_CACHE_HEADERS = { 'Cache-Control': 'no-store, max-age=0' };
+
+app.page(
+  '/',
+  () =>
+    new Response(readFileSync(join(__dirname, 'ui.html'), 'utf-8'), {
+      contentType: 'text/html; charset=utf-8',
+      headers: NO_CACHE_HEADERS,
+    }),
+);
 
 for (const [route, [filename, contentType]] of Object.entries(STATIC_ASSETS)) {
-  app.page(route, () => new Response(readFileSync(join(__dirname, filename), 'utf-8'), { contentType }));
+  app.page(
+    route,
+    () =>
+      new Response(readFileSync(join(__dirname, filename), 'utf-8'), {
+        contentType,
+        headers: NO_CACHE_HEADERS,
+      }),
+  );
 }
 
 app.api(
