@@ -507,7 +507,7 @@
 
   async function executeBatchCleanup() {
     const modeInput = document.querySelector('input[name="batch-mode"]:checked');
-    const mode = modeInput ? modeInput.value : 'permanent';
+    const mode = modeInput ? modeInput.value : 'archive';
     state.batchBusy = true;
     elBtnBatchConfirm.disabled = true;
     try {
@@ -572,11 +572,25 @@
     void refresh();
   });
 
+  function syncBatchConfirmStyle() {
+    const modeInput = document.querySelector('input[name="batch-mode"]:checked');
+    const isPerm = modeInput && modeInput.value === 'permanent';
+    elBatchConfirm.classList.toggle('is-archive', !isPerm);
+    elBtnBatchConfirm.classList.toggle('btn-danger', Boolean(isPerm));
+    elBtnBatchConfirm.classList.toggle('btn-primary', !isPerm);
+    elBtnBatchConfirm.textContent = isPerm ? '确认永久删除' : '确认批量清理';
+  }
+
+  for (const radio of document.querySelectorAll('input[name="batch-mode"]')) {
+    radio.addEventListener('change', syncBatchConfirmStyle);
+  }
+
   elBtnBatchOpen.addEventListener('click', () => {
     const safeList = getSafeItemsForSelectedRepo();
     if (safeList.length === 0) return;
     const scope = state.selectedRepo === '__all__' ? '全部仓库' : state.selectedRepo;
     elBatchConfirmTitle.textContent = `确认清理「${scope}」中的 ${safeList.length} 个安全项？`;
+    syncBatchConfirmStyle();
     elBatchConfirm.hidden = !elBatchConfirm.hidden;
   });
 

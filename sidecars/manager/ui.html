@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Worktree 清理器</title>
   <script src="/preload.js"></script>
-  <link rel="stylesheet" href="/styles.css?v=1.0.6" />
+  <link rel="stylesheet" href="/styles.css?v=1.0.7" />
 </head>
 <body>
   <div class="shell">
@@ -61,22 +61,22 @@
         </button>
       </div>
 
-      <div id="batch-confirm" class="confirm-box" hidden>
+      <div id="batch-confirm" class="confirm-box is-archive" hidden>
         <div class="confirm-title" id="batch-confirm-title"></div>
         <div class="confirm-desc">仅清理“已归档/孤儿且 Git 干净”或“磁盘已删的幽灵项”，绝不碰活跃对话和脏目录。</div>
         <div class="radio-row">
           <label class="check-label">
-            <input type="radio" name="batch-mode" value="permanent" checked />
-            <span>永久删除会话 + 目录 + 分支</span>
+            <input type="radio" name="batch-mode" value="archive" checked />
+            <span>仅归档会话 + 删目录和分支（推荐，保留聊天记录可回看）</span>
           </label>
-          <label class="check-label">
-            <input type="radio" name="batch-mode" value="archive" />
-            <span>仅归档会话 + 删目录和分支</span>
+          <label class="check-label is-warn">
+            <input type="radio" name="batch-mode" value="permanent" />
+            <span>永久删除会话 + 目录 + 分支（彻底抹掉，不可恢复）</span>
           </label>
         </div>
         <div class="confirm-actions">
           <button id="btn-batch-cancel" class="btn btn-ghost" type="button">取消</button>
-          <button id="btn-batch-confirm" class="btn btn-danger" type="button">确认批量清理</button>
+          <button id="btn-batch-confirm" class="btn btn-primary" type="button">确认批量清理</button>
         </div>
       </div>
 
@@ -93,6 +93,6 @@
     <main id="list" class="list"></main>
   </div>
 
-  <script src="/app.js?v=1.0.6"></script>
+  <script src="/app.js?v=1.0.7"></script>
 </body>
 </html>
