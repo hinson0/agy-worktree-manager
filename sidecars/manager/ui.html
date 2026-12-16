@@ -15,9 +15,38 @@
         <span id="summary-badge" class="pill pill-muted">加载中…</span>
       </div>
       <div class="topbar-actions">
+        <button id="btn-help" class="btn btn-ghost" type="button" aria-expanded="false" title="查看各状态与按钮说明">说明</button>
         <button id="btn-refresh" class="btn btn-ghost" type="button" title="刷新列表">刷新</button>
       </div>
     </header>
+
+    <section id="help-panel" class="help-panel" hidden>
+      <div class="help-head">
+        <span class="help-title">状态与操作说明</span>
+        <button id="btn-help-close" class="btn btn-ghost btn-sm" type="button">收起</button>
+      </div>
+      <div class="help-grid">
+        <div class="help-section">
+          <div class="help-label">5 种状态含义</div>
+          <ul class="help-list">
+            <li><strong>当前会话</strong>：正在使用的对话，自动锁定不可删。</li>
+            <li><strong>活跃中</strong>：主对话尚未归档，批量清理会自动跳过。</li>
+            <li><strong>已归档</strong>：主对话已归档，但磁盘目录和 Git 分支仍留着。</li>
+            <li><strong>孤儿目录</strong>：对话已删空（0 条），但磁盘目录/分支和项目配置仍残留。</li>
+            <li><strong>幽灵残留</strong>：磁盘目录已删，但菜单里仍挂着未归档会话或失效配置。</li>
+          </ul>
+        </div>
+        <div class="help-section">
+          <div class="help-label">操作区别与防误删</div>
+          <ul class="help-list">
+            <li><strong>归档并删目录</strong>：保留聊天记录（主/子会话标已归档），同时删磁盘目录、分支和项目配置。</li>
+            <li><strong>永久删除</strong>：彻底删掉主/子会话（不可恢复）+ 删目录、分支和项目配置，零痕迹。</li>
+            <li><strong>一键清理安全项</strong>：只清“已归档/孤儿且 Git 干净”及“幽灵残留”，自动跳过活跃对话与脏目录。</li>
+            <li><strong>防丢代码</strong>：有未提交改动或未合入提交默认拦截；<code>main/dev/test</code> 等保护分支永不删除。</li>
+          </ul>
+        </div>
+      </div>
+    </section>
 
     <section class="controls">
       <div class="controls-row">

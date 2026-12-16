@@ -14,6 +14,9 @@
 
   const elSummary = document.getElementById('summary-badge');
   const elRepoSelect = document.getElementById('repo-select');
+  const elBtnHelp = document.getElementById('btn-help');
+  const elHelpPanel = document.getElementById('help-panel');
+  const elBtnHelpClose = document.getElementById('btn-help-close');
   const elBtnRefresh = document.getElementById('btn-refresh');
   const elBtnBatchOpen = document.getElementById('btn-batch-open');
   const elBatchConfirm = document.getElementById('batch-confirm');
@@ -71,15 +74,35 @@
   function categoryBadge(cat) {
     switch (cat) {
       case 'current':
-        return el('span', { className: 'pill pill-current', text: '当前会话' });
+        return el('span', {
+          className: 'pill pill-current',
+          text: '当前会话',
+          title: '当前对话正在此 Worktree 运行，自动锁定不可删除',
+        });
       case 'active':
-        return el('span', { className: 'pill pill-active', text: '活跃中' });
+        return el('span', {
+          className: 'pill pill-active',
+          text: '活跃中',
+          title: '主对话尚未归档，批量清理会自动跳过',
+        });
       case 'archived':
-        return el('span', { className: 'pill pill-archived', text: '已归档' });
+        return el('span', {
+          className: 'pill pill-archived',
+          text: '已归档',
+          title: '主对话已归档，但磁盘上的 Worktree 目录和本地分支仍保留',
+        });
       case 'orphan':
-        return el('span', { className: 'pill pill-orphan', text: '孤儿目录' });
+        return el('span', {
+          className: 'pill pill-orphan',
+          text: '孤儿目录',
+          title: '关联对话已删空（0 条），但磁盘 Worktree、分支与项目配置仍残留',
+        });
       case 'ghost':
-        return el('span', { className: 'pill pill-ghost', text: '幽灵残留' });
+        return el('span', {
+          className: 'pill pill-ghost',
+          text: '幽灵残留',
+          title: '磁盘目录已删除，但仍残留未归档会话或失效的项目 Environment 配置',
+        });
       default:
         return el('span', { className: 'pill pill-muted', text: cat });
     }
@@ -121,17 +144,32 @@
   }
 
   function renderHeader() {
-    const safeList = getSafeItemsForSelectedRepo();
-    const total =
+    const scoped =
       state.selectedRepo === '__all__'
-        ? state.items.length
-        : state.items.filter((i) => i.repo === state.selectedRepo).length;
-    elSummary.textContent = `共 ${total} · 可安全清理 ${safeList.length}`;
+        ? state.items
+        : state.items.filter((i) => i.repo === state.selectedRepo);
+    const safeList = scoped.filter((i) => i.safeToAutoClean);
+    const activeCount = scoped.filter((i) => i.category === 'active' || i.category === 'current').length;
+    const ghostCount = scoped.filter((i) => i.category === 'ghost' || i.category === 'orphan').length;
+
+    elSummary.textContent = `共 ${scoped.length} · 可安全清理 ${safeList.length}`;
     elBtnBatchOpen.textContent = `一键清理安全项 (${safeList.length})`;
     elBtnBatchOpen.disabled = safeList.length === 0 || state.batchBusy;
 
+    const tabMeta = {
+      all: { label: `全部 (${scoped.length})`, tip: '显示当前仓库筛选下的全部 Worktree' },
+      safe: { label: `可安全清理 (${safeList.length})`, tip: '已归档/孤儿且 Git 干净，或磁盘已删的幽灵项' },
+      active: { label: `活跃中 (${activeCount})`, tip: '当前会话或主对话未归档的 Worktree' },
+      ghost: { label: `幽灵/孤儿 (${ghostCount})`, tip: '目录已删但配置残留（幽灵），或对话已删但目录仍在（孤儿）' },
+    };
+
     for (const tab of elFilterTabs.querySelectorAll('.tab')) {
-      tab.classList.toggle('is-active', tab.dataset.filter === state.filter);
+      const key = tab.dataset.filter;
+      tab.classList.toggle('is-active', key === state.filter);
+      if (tabMeta[key]) {
+        tab.textContent = tabMeta[key].label;
+        tab.title = tabMeta[key].tip;
+      }
     }
   }
 
@@ -453,6 +491,17 @@
     state.filter = btn.dataset.filter || 'all';
     renderList();
   });
+
+  function toggleHelp(forceOpen) {
+    const nextOpen = typeof forceOpen === 'boolean' ? forceOpen : elHelpPanel.hidden;
+    elHelpPanel.hidden = !nextOpen;
+    elBtnHelp.setAttribute('aria-expanded', String(nextOpen));
+    elBtnHelp.classList.toggle('btn-primary', nextOpen);
+    elBtnHelp.classList.toggle('btn-ghost', !nextOpen);
+  }
+
+  elBtnHelp.addEventListener('click', () => toggleHelp());
+  elBtnHelpClose.addEventListener('click', () => toggleHelp(false));
 
   elBtnRefresh.addEventListener('click', () => {
     void refresh();
