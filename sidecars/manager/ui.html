@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Worktree 清理器</title>
   <script src="/preload.js"></script>
-  <link rel="stylesheet" href="/styles.css?v=1.0.1" />
+  <link rel="stylesheet" href="/styles.css?v=1.0.2" />
 </head>
 <body>
   <div class="shell">
@@ -31,7 +31,7 @@
           <ul class="help-list">
             <li><strong>当前会话</strong>：正在使用的对话，自动锁定不可删。</li>
             <li><strong>活跃中</strong>：主对话尚未归档，批量清理会自动跳过。</li>
-            <li><strong>已归档</strong>：主对话已归档，但磁盘目录和 Git 分支仍留着。</li>
+            <li><strong>已归档</strong>：主对话已归档；在 Antigravity 原生归档后，磁盘目录与 Git 分支仍会保留（若有漏归档子会话，还会继续残留幽灵历史），可在此彻底清理。</li>
             <li><strong>孤儿目录</strong>：对话已删空（0 条），但磁盘目录/分支和项目配置仍残留。</li>
             <li><strong>幽灵残留</strong>：磁盘目录已删，但菜单里仍挂着未归档会话或失效配置。</li>
           </ul>
@@ -88,6 +88,6 @@
     <main id="list" class="list"></main>
   </div>
 
-  <script src="/app.js?v=1.0.1"></script>
+  <script src="/app.js?v=1.0.2"></script>
 </body>
 </html>

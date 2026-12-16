@@ -89,7 +89,7 @@
         return el('span', {
           className: 'pill pill-archived',
           text: '已归档',
-          title: '主对话已归档，但磁盘上的 Worktree 目录和本地分支仍保留',
+          title: '主对话已归档；在 Antigravity 原生归档后，磁盘目录与本地分支仍会保留（若有漏归档子会话还会残留幽灵历史），可在此彻底清理',
         });
       case 'orphan':
         return el('span', {
