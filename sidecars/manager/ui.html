@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Worktree 清理器</title>
+  <script src="/preload.js"></script>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <div class="topbar-title">
+        <span class="title-text">Worktree 清理器</span>
+        <span id="summary-badge" class="pill pill-muted">加载中…</span>
+      </div>
+      <div class="topbar-actions">
+        <button id="btn-refresh" class="btn btn-ghost" type="button" title="刷新列表">刷新</button>
+      </div>
+    </header>
+
+    <section class="controls">
+      <div class="controls-row">
+        <select id="repo-select" class="select" aria-label="按仓库筛选"></select>
+        <button id="btn-batch-open" class="btn btn-primary" type="button" disabled>
+          一键清理安全项
+        </button>
+      </div>
+
+      <div id="batch-confirm" class="confirm-box" hidden>
+        <div class="confirm-title" id="batch-confirm-title"></div>
+        <div class="confirm-desc">仅清理“已归档/孤儿且 Git 干净”或“磁盘已删的幽灵项”，绝不碰活跃对话和脏目录。</div>
+        <div class="radio-row">
+          <label class="check-label">
+            <input type="radio" name="batch-mode" value="permanent" checked />
+            <span>永久删除会话 + 目录 + 分支</span>
+          </label>
+          <label class="check-label">
+            <input type="radio" name="batch-mode" value="archive" />
+            <span>仅归档会话 + 删目录和分支</span>
+          </label>
+        </div>
+        <div class="confirm-actions">
+          <button id="btn-batch-cancel" class="btn btn-ghost" type="button">取消</button>
+          <button id="btn-batch-confirm" class="btn btn-danger" type="button">确认批量清理</button>
+        </div>
+      </div>
+
+      <div class="tabs" id="filter-tabs" role="tablist">
+        <button class="tab is-active" data-filter="all" type="button">全部</button>
+        <button class="tab" data-filter="safe" type="button">可安全清理</button>
+        <button class="tab" data-filter="active" type="button">活跃中</button>
+        <button class="tab" data-filter="ghost" type="button">幽灵/孤儿</button>
+      </div>
+    </section>
+
+    <div id="toast" class="toast" hidden></div>
+
+    <main id="list" class="list"></main>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>

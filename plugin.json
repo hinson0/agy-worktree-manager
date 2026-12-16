@@ -1,0 +1,18 @@
+{
+  "name": "agy-worktree-manager",
+  "displayName": "Worktree 清理器",
+  "version": "1.0.0",
+  "author": {
+    "name": "hinson0",
+    "url": "https://github.com/hinson0"
+  },
+  "homepage": "https://github.com/hinson0/agy-worktree-manager",
+  "repository": "https://github.com/hinson0/agy-worktree-manager",
+  "description": "在 Antigravity 侧边栏可视化管理所有项目的 Git Worktree，支持一键永久删除（联动删对话、子会话、Worktree 目录、本地分支与失效 Environment）。",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "打开 Worktree 清理器侧边栏面板",
+    "扫描当前所有已归档或孤儿 Worktree",
+    "清理所有已失效的幽灵 Worktree 记录"
+  ]
+}

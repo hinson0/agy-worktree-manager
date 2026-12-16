@@ -1,0 +1,23 @@
+{
+  "command": "node",
+  "args": [
+    "main.mjs"
+  ],
+  "restart_policy": "always",
+  "display_name": "Worktree 清理器",
+  "description": "可视化管理各仓库 Worktree，支持一键永久删除或归档清理（联动会话、目录、分支与项目 Environment）。",
+  "has_web_ui": true,
+  "agent_permissions": {
+    "allows_user_interactions": false
+  },
+  "ui_config": {
+    "display_name": "Worktree 清理器",
+    "views": [
+      {
+        "path": "/",
+        "entrypoint": "SIDECAR_UI_ENTRYPOINT_AUX_PANE",
+        "title": "Worktree 清理器"
+      }
+    ]
+  }
+}
