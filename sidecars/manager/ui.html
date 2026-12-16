@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Worktree 清理器</title>
   <script src="/preload.js"></script>
-  <link rel="stylesheet" href="/styles.css?v=1.0.2" />
+  <link rel="stylesheet" href="/styles.css?v=1.0.3" />
 </head>
 <body>
   <div class="shell">
@@ -37,10 +37,14 @@
           </ul>
         </div>
         <div class="help-section">
-          <div class="help-label">操作区别与防误删</div>
+          <div class="help-label">两个按钮怎么选</div>
           <ul class="help-list">
-            <li><strong>归档并删目录</strong>：保留聊天记录（主/子会话标已归档），同时删磁盘目录、分支和项目配置。</li>
-            <li><strong>永久删除</strong>：彻底删掉主/子会话（不可恢复）+ 删目录、分支和项目配置，零痕迹。</li>
+            <li><strong>归档并删目录（日常推荐）</strong>：聊天记录留着备查，其他全清光：
+              ① 下拉菜单（上半段分支 + 下半段历史 Worktree）彻底消失；
+              ② 磁盘目录与本地分支删除，释放空间；
+              ③ 主/子会话标为已归档，日常列表不再占眼；
+              ④ 聊天记录本体保留在「已归档对话」/ 搜索中，随时可只读回看。</li>
+            <li><strong>永久删除（测试/废话会话）</strong>：连同主/子会话聊天记录彻底抹掉（不可恢复），同时删目录、分支和项目配置，零痕迹。</li>
             <li><strong>一键清理安全项</strong>：只清“已归档/孤儿且 Git 干净”及“幽灵残留”，自动跳过活跃对话与脏目录。</li>
             <li><strong>防丢代码</strong>：有未提交改动或未合入提交默认拦截；<code>main/dev/test</code> 等保护分支永不删除。</li>
           </ul>
@@ -88,6 +92,6 @@
     <main id="list" class="list"></main>
   </div>
 
-  <script src="/app.js?v=1.0.2"></script>
+  <script src="/app.js?v=1.0.3"></script>
 </body>
 </html>

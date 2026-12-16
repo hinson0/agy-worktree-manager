@@ -397,6 +397,26 @@ body {
   line-height: 1.5;
 }
 
+.confirm-bullets {
+  margin: 0;
+  padding-left: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  color: var(--text-soft);
+  font-size: 11.5px;
+  line-height: 1.45;
+}
+
+.confirm-bullets li.is-danger {
+  color: var(--danger);
+  font-weight: 500;
+}
+
+.confirm-bullets li.is-ok {
+  color: var(--ok);
+}
+
 .radio-row {
   display: flex;
   flex-direction: column;

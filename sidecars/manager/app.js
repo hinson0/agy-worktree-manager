@@ -5,6 +5,7 @@
     items: [],
     summary: null,
     selectedRepo: '__all__',
+    userSelectedRepo: false,
     filter: 'all',
     activeWorkspaceUris: [],
     busyKeys: new Set(),
@@ -127,7 +128,14 @@
   }
 
   function renderRepoSelect() {
-    const prev = state.selectedRepo;
+    if (!state.userSelectedRepo) {
+      const currentRepo = state.activeRepos.find((r) => state.repos.includes(r));
+      state.selectedRepo = currentRepo || '__all__';
+    } else if (state.selectedRepo !== '__all__' && !state.repos.includes(state.selectedRepo)) {
+      state.selectedRepo = '__all__';
+      state.userSelectedRepo = false;
+    }
+
     elRepoSelect.textContent = '';
     elRepoSelect.appendChild(
       el('option', { value: '__all__', text: `全部仓库 (${state.items.length})` }),
@@ -136,9 +144,6 @@
       const cnt = state.items.filter((i) => i.repo === repo).length;
       const suffix = state.activeRepos.includes(repo) ? ' · 当前' : '';
       elRepoSelect.appendChild(el('option', { value: repo, text: `${repo} (${cnt})${suffix}` }));
-    }
-    if (prev !== '__all__' && !state.repos.includes(prev)) {
-      state.selectedRepo = '__all__';
     }
     elRepoSelect.value = state.selectedRepo;
   }
@@ -179,11 +184,41 @@
     const convCount = item.conversations.length;
     const unarchCount = item.topUnarchived + item.subUnarchived;
 
-    const effects = [];
-    if (isPerm && convCount > 0) effects.push(`永久删除 ${convCount} 条会话（不可恢复）`);
-    if (!isPerm && unarchCount > 0) effects.push(`归档 ${unarchCount} 条未归档会话（保留记录）`);
-    if (item.existsOnDisk) effects.push('删除磁盘 worktree 目录');
-    if (item.inProjectJson) effects.push('移除项目 environment 配置');
+    const bulletItems = [];
+    if (isPerm) {
+      if (convCount > 0) {
+        bulletItems.push(
+          el('li', {
+            className: 'is-danger',
+            text: `聊天记录永久删除（共 ${convCount} 条主/子会话，不可恢复、无法再搜到）`,
+          }),
+        );
+      }
+      bulletItems.push(
+        el('li', {
+          text: item.existsOnDisk
+            ? '磁盘目录、项目配置与下拉菜单项全部彻底清除'
+            : '残留的项目配置与菜单幽灵项全部彻底清除',
+        }),
+      );
+    } else {
+      bulletItems.push(
+        el('li', {
+          className: 'is-ok',
+          text:
+            unarchCount > 0
+              ? `聊天记录保留：${unarchCount} 条未归档主/子会话将标为已归档，仍可在「已归档对话」/ 搜索中只读回看`
+              : '聊天记录保留：已在「已归档对话」中，仍可随时只读回看',
+        }),
+      );
+      bulletItems.push(
+        el('li', {
+          text: item.existsOnDisk
+            ? '下拉菜单彻底消失 + 删除磁盘目录释放空间 + 清理项目配置'
+            : '下拉菜单彻底消失 + 清理残留项目配置',
+        }),
+      );
+    }
 
     let deleteBranch = Boolean(item.branch && item.branch !== 'HEAD' && !item.branchProtected);
     let forceDelete = false;
@@ -203,10 +238,7 @@
         className: 'confirm-title',
         text: isPerm ? `永久删除 ${item.name}？` : `归档并清理 ${item.name}？`,
       }),
-      el('div', {
-        className: 'confirm-desc',
-        text: `将执行：${effects.join(' + ') || '清理残留元数据'}`,
-      }),
+      el('ul', { className: 'confirm-bullets' }, bulletItems),
     ];
 
     if (item.existsOnDisk && item.branch && item.branch !== 'HEAD') {
@@ -481,6 +513,7 @@
 
   elRepoSelect.addEventListener('change', () => {
     state.selectedRepo = elRepoSelect.value;
+    state.userSelectedRepo = true;
     elBatchConfirm.hidden = true;
     renderList();
   });
