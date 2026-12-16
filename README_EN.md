@@ -31,29 +31,27 @@ Cleaning only one side in Antigravity always leaves leftovers behind:
 
 ## Installation
 
-### macOS / Linux (one-line install or update)
+### Option 1: Official `agy` CLI (Recommended, macOS / Windows / Linux)
+
+```bash
+agy plugin install https://github.com/hinson0/agy-worktree-manager
+```
+
+### Option 2: Install Script / Manual Clone (if `agy` CLI is not installed)
+
+**macOS / Linux:**
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/hinson0/agy-worktree-manager/main/install.sh | bash
 ```
 
-Or clone manually:
-
-```bash
-git clone --depth 1 https://github.com/hinson0/agy-worktree-manager.git ~/.gemini/config/plugins/agy-worktree-manager
-```
-
-### Windows PowerShell (one-line install or update)
+**Windows (PowerShell):**
 
 ```powershell
 irm https://raw.githubusercontent.com/hinson0/agy-worktree-manager/main/install.ps1 | iex
 ```
 
-Or clone manually:
-
-```powershell
-git clone --depth 1 https://github.com/hinson0/agy-worktree-manager.git "$HOME\.gemini\config\plugins\agy-worktree-manager"
-```
+Or manually clone into `~/.gemini/config/plugins/agy-worktree-manager` (on Windows: `%USERPROFILE%\.gemini\config\plugins\agy-worktree-manager`).
 
 ### Enable in Antigravity
 

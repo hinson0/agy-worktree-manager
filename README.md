@@ -31,29 +31,27 @@
 
 ## 安装方法
 
-### macOS / Linux 一键安装（或更新）
+### 方式一：官方 CLI 一键安装（推荐，macOS / Windows / Linux 通用）
+
+```bash
+agy plugin install https://github.com/hinson0/agy-worktree-manager
+```
+
+### 方式二：未安装 `agy` CLI 时的脚本 / 手动安装
+
+**macOS / Linux：**
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/hinson0/agy-worktree-manager/main/install.sh | bash
 ```
 
-或手动 clone：
-
-```bash
-git clone --depth 1 https://github.com/hinson0/agy-worktree-manager.git ~/.gemini/config/plugins/agy-worktree-manager
-```
-
-### Windows (PowerShell) 一键安装（或更新）
+**Windows (PowerShell)：**
 
 ```powershell
 irm https://raw.githubusercontent.com/hinson0/agy-worktree-manager/main/install.ps1 | iex
 ```
 
-或手动 clone：
-
-```powershell
-git clone --depth 1 https://github.com/hinson0/agy-worktree-manager.git "$HOME\.gemini\config\plugins\agy-worktree-manager"
-```
+或手动 clone 到 `~/.gemini/config/plugins/agy-worktree-manager`（Windows 为 `%USERPROFILE%\.gemini\config\plugins\agy-worktree-manager`）。
 
 ### 启用插件
 
