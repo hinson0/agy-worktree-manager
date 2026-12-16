@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Worktree 清理器</title>
   <script src="/preload.js"></script>
-  <link rel="stylesheet" href="/styles.css?v=1.0.8" />
+  <link rel="stylesheet" href="/styles.css?v=1.0.9" />
 </head>
 <body>
   <div class="shell">
@@ -56,7 +56,7 @@
     <section class="controls">
       <div class="controls-row">
         <select id="repo-select" class="select" aria-label="按仓库筛选"></select>
-        <button id="btn-batch-open" class="btn btn-primary" type="button" disabled>
+        <button id="btn-batch-open" class="btn btn-safe" type="button" disabled>
           一键清理安全项
         </button>
       </div>
@@ -93,6 +93,6 @@
     <main id="list" class="list"></main>
   </div>
 
-  <script src="/app.js?v=1.0.8"></script>
+  <script src="/app.js?v=1.0.9"></script>
 </body>
 </html>
